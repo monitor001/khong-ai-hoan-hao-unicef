@@ -1,8 +1,9 @@
 import type { CoLearningLesson } from '../types';
+import { CO_LEARNING_ENRICHMENTS } from './lessonPlansEnrichment';
 
 export const HERO_ILLUSTRATION = './illustrations/hero-family.svg';
 
-export const CO_LEARNING_LESSONS: CoLearningLesson[] = [
+const BASE_CO_LEARNING_LESSONS: CoLearningLesson[] = [
   // =========================================================================
   // PHẦN A — SÁCH TRÍ TUỆ (BÀI 1 – BÀI 4)
   // =========================================================================
@@ -675,9 +676,9 @@ export const CO_LEARNING_LESSONS: CoLearningLesson[] = [
       title: 'Trò chơi Thổi bong bóng & Công thức pha nước bong bóng tại nhà',
       duration: '5 phút',
       materials:
-        '1 chiếc cốc nhỏ, 1 cm nước sạch, 3–4 giọt nước rửa bát, 1 phễu nhỏ hoặc nắp nhựa khoét lỗ (hoặc dùng chính đôi tay giả vờ thổi bong bóng)',
+        '1 chiếc bát hoặc nồi nhỏ, 1 cm nước sạch, 3–4 muỗng nước rửa bát (giảm lượng tương ứng nếu dùng cốc rất nhỏ), 1 phễu nhỏ hoặc nắp nhựa khoét lỗ (hoặc dùng chính đôi tay giả vờ thổi bong bóng)',
       steps: [
-        'Pha nước bong bóng theo công thức sách UNICEF: đổ khoảng 1 cm nước sạch vào cốc, thêm 3–4 giọt nước rửa bát và khuấy thật nhẹ tay để không nổi nhiều bọt.',
+        'Pha nước bong bóng đúng công thức sách UNICEF (Trang 26): đổ khoảng 1 cm nước sạch vào bát hoặc nồi nhỏ, thêm 3–4 muỗng nước rửa bát và khuấy thật nhẹ tay để không nổi nhiều bọt.',
         'Luyện nhịp thở Thổi bong bóng cùng con khi cả hai đang vui: hít chậm qua mũi (đếm 1–2–3–4), giữ nhẹ, rồi thổi dài thật êm qua miệng để bong bóng bay to mà không vỡ.',
         'Nhắc con "mật mã bình tĩnh" của gia đình: mỗi khi con (hoặc chính bố mẹ!) bắt đầu nổi nóng, cùng nhau nói "Mình thổi bong bóng cho dịu lại nhé!" (có thể thực hành ngay với bộ đếm thở 4–4–4 bên dưới).',
       ],
@@ -1420,3 +1421,30 @@ export const CO_LEARNING_LESSONS: CoLearningLesson[] = [
     },
   },
 ];
+
+export const CO_LEARNING_LESSONS: CoLearningLesson[] = BASE_CO_LEARNING_LESSONS.map(
+  (lesson) => {
+    const enrichment = CO_LEARNING_ENRICHMENTS[lesson.id];
+    if (!enrichment) return lesson;
+    const hasExtraQuiz = lesson.kidQuizzes.some(
+      (q) => q.id === enrichment.extraKidQuiz.id
+    );
+    return {
+      ...lesson,
+      lessonPlan: enrichment.lessonPlan,
+      kidQuizzes: hasExtraQuiz
+        ? lesson.kidQuizzes
+        : [...lesson.kidQuizzes, enrichment.extraKidQuiz],
+      parentCorner: {
+        ...lesson.parentCorner,
+        unicefSource: enrichment.parentCornerEnrichment.unicefSourceWithPages,
+        corePoints: [
+          ...lesson.parentCorner.corePoints,
+          ...enrichment.parentCornerEnrichment.additionalCorePoints,
+        ],
+        additionalSamplePhrases:
+          enrichment.parentCornerEnrichment.additionalSamplePhrases,
+      },
+    };
+  }
+);

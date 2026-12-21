@@ -24,10 +24,10 @@ export const AGE_STAGES: AgeStage[] = [
           'Từ khoảng 4–5 tháng tuổi bắt đầu rất thích thú với trò chơi "Ú òa" — nền tảng hiểu rằng cha mẹ đi rồi sẽ quay lại.',
         ],
         activities: [
-          'Nói chuyện và hát ru cho bé nghe trong lúc cho bú, thay tã, tắm rửa; xoa bóp nhẹ nhàng tay chân bé.',
+          'Nói chuyện, hát ru và ôm bé trong lòng đọc sách tranh với giọng vui vẻ ngay từ 0–6 tháng (dù bé chưa hiểu chữ, đây là thời gian vàng gắn bó — Trang 17 sách Trí tuệ).',
           'Lè lưỡi, phồng má, mở to mắt, mỉm cười thật chậm để bé quan sát khuôn mặt và tập bắt chước.',
-          'Chơi "Ú òa" từ 4–5 tháng tuổi: che mặt bằng tay hoặc khăn mềm rồi mở ra cười rạng rỡ, chờ bé cười đáp lại.',
-          'Cho bé nằm sấp khi tỉnh táo có người giám sát để tập ngóc đầu, với đồ vật màu sáng và lật mình.',
+          'Chơi "Ú òa" từ 4–5 tháng tuổi: che mặt bằng tay hoặc khăn mềm, chờ bé tự đưa tay/chân gạt ra rồi mở ra cười rạng rỡ, đợi bé cười đáp lại.',
+          'Cho bé nằm sấp khi tỉnh táo có người giám sát để tập ngóc đầu, với đồ vật màu sáng và lật mình; xoa bóp nhẹ nhàng tay chân bé.',
         ],
         toys: [
           'Đồ chơi tốt nhất cho bé 0–6 tháng chính là khuôn mặt, nụ cười, giọng nói và đôi bàn tay của cha mẹ.',
@@ -52,8 +52,8 @@ export const AGE_STAGES: AgeStage[] = [
           'Thể hiện rõ cảm xúc vui mừng, buồn bã, e ngại người lạ và gắn bó sâu sắc với người chăm sóc chính.',
         ],
         activities: [
-          'Chơi các bài vè, đồng dao dân gian tương tác tay như "Chi chi chành chành", "Nu na nu nống", vỗ tay theo nhịp.',
-          'Chơi trò "Nó đâu rồi nhỉ?": giấu một món đồ chơi quen dưới chiếc khăn mềm rồi khuyến khích bé kéo khăn tìm ra.',
+          'Chơi các bài vè, đồng dao dân gian tương tác ("Chi chi chành chành", "Nu na nu nống") kết hợp xoa bóp nhẹ hoặc vẽ chữ cái lên bụng bé; hỏi thêm bài vè từ ông bà, người lớn tuổi, già làng, trưởng bản (Trang 24, 36 sách Trí tuệ).',
+          'Chơi trò "Nó đâu rồi nhỉ?" (Trang 24 sách Trí tuệ): khi bé đánh rơi món đồ chơi, hãy hỏi "Nó đâu rồi nhỉ?", nhặt lên và reo "A đây rồi!" — kết hợp giấu đồ dưới khăn mềm để bé kéo khăn tìm.',
           'Cùng bé lật xem sách tranh bìa cứng, album ảnh gia đình, chỉ vào từng gương mặt và gọi tên ông bà, bố mẹ.',
           'Bế bé soi gương, chỉ vào mũi, mắt, miệng của bé và của bạn để bé làm quen với hình ảnh cơ thể mình.',
         ],
@@ -82,7 +82,7 @@ export const AGE_STAGES: AgeStage[] = [
         'Chưa thể tự dỗ mình nín lâu hay ngủ xuyên đêm ngay trong những tháng đầu đời.',
       ],
       parentTips: [
-        'Ôm ấp và đáp ứng khi bé khóc hoàn toàn không làm hư bé — đó là nền tảng của sự gắn bó an toàn.',
+        'Ôm ấp và đáp ứng khi bé khóc hoàn toàn không làm hư bé — thử 6 cách xoa dịu từ sách Hành vi (Trang 38–39): cho bú, ôm úp vào vai, ôm đi bộ vòng quanh, đung đưa dịu nhẹ, nói chuyện và hát ru.',
         'TUYỆT ĐỐI KHÔNG RUNG LẮC BÉ; nếu quá kiệt sức vì bé khóc dạ đề, đặt bé vào cũi an toàn và tạm rời phòng vài phút, nhờ người thân thay ca.',
         'Thay vì cấm đoán, hãy sắp xếp môi trường an toàn và nhẹ nhàng chuyển hướng chú ý khi bé với phải vật không phù hợp.',
       ],
@@ -126,7 +126,7 @@ export const AGE_STAGES: AgeStage[] = [
         'Không thể nghe một lần là nhớ ngay — bé cần được nhắc lại và làm mẫu rất nhiều lần.',
       ],
       parentTips: [
-        'Giữ thái độ vui vẻ, cực kỳ kiên nhẫn; nói điều bé NÊN làm và nhẹ nhàng chuyển hướng chú ý sang hoạt động thú vị khác thay vì giằng co.',
+        'Giữ thái độ vui vẻ, cực kỳ kiên nhẫn và khuyến khích sự độc lập của bé trong môi trường an toàn (Trang 10 sách Hành vi); nói điều bé NÊN làm và nhẹ nhàng chuyển hướng chú ý thay vì giằng co.',
         'Tránh câu hỏi Có/Không; hãy đưa ra 2 lựa chọn đều chấp nhận được để bé cảm thấy mình có quyền tự chủ.',
         'Tuyệt đối không đánh đòn, không quát mắng hay gắn nhãn "hư" khi bé nói "Không!" hoặc ăn vạ.',
       ],
@@ -138,10 +138,10 @@ export const AGE_STAGES: AgeStage[] = [
       'An toàn ngôi nhà mức cao nhất: lắp cửa chắn cầu thang, khóa kín thuốc và hóa chất tẩy rửa, bịt kín ổ điện, cắt nhỏ thức ăn chống hóc, không chơi đồ có chi tiết nhỏ và giám sát tuyệt đối trong tầm với tay khi tắm.',
     ],
     activities: [
-      'Đưa bé ra ngoài trời chơi và quan sát thiên nhiên mỗi ngày khi thời tiết phù hợp (nghe tiếng gió, chim hót, chạm vào lá cây).',
+      'Đưa bé ra ngoài trời chơi trong mọi điều kiện thời tiết phù hợp sức khỏe (nghe tiếng gió, chim hót, gà gáy, chạm vào lá cây).',
       'Ôm bé trong lòng đọc sách tranh mỗi ngày, chỉ hình gọi tên đồ vật và để bé tự lật trang.',
       'Tập kỹ năng thay phiên–chờ lượt đơn giản qua trò lăn bóng qua lại hoặc xếp từng khối gỗ cùng bố mẹ.',
-      'Cho bé chơi nước, xúc cát an toàn dưới sự giám sát và thử vẽ nguệch ngoạc bằng bút sáp to.',
+      'Dành thời gian cho "Đồ chơi để chơi lộn xộn" an toàn ngoài sân dưới sự giám sát: xúc cát, chơi nước với xô xẻng, đất nặn và vẽ nguệch ngoạc bằng bút sáp to (Trang 31 sách Trí tuệ).',
     ],
     toys: [
       'Xe đẩy, xe kéo có dây ngắn an toàn, bóng mềm để ném–lăn–bắt.',
@@ -174,8 +174,8 @@ export const AGE_STAGES: AgeStage[] = [
         'Chưa hiểu được các bài giảng đạo lý dài dòng khi đang khóc hay ăn vạ.',
       ],
       parentTips: [
-        'Luôn báo trước 5 phút trước khi chuyển hoạt động để bé chuẩn bị tinh thần ("Còn 5 phút nữa mình cất đồ chơi đi tắm nhé").',
-        'Ngồi xuống ngang tầm mắt bé, nói bằng giọng lịch sự, tử tế nhưng vững vàng; gọi tên cảm xúc giúp bé và luyện trò "Thổi bong bóng" từ khoảng 2 tuổi.',
+        'Thu hút sự chú ý của bé trước khi nói và luôn báo trước 5 phút trước khi có thay đổi lịch trình để bé chuẩn bị tinh thần ("Còn 5 phút nữa mình cất đồ chơi đi tắm nhé" — Trang 11 sách Hành vi).',
+        'Sắp xếp một góc chơi an toàn ngay gần quanh khu vực bạn làm việc nhà để bé vừa tự lập khám phá vừa cảm thấy được kết nối (Trang 34 sách Trí tuệ); ngồi ngang tầm mắt, gọi tên cảm xúc và luyện trò "Thổi bong bóng" từ khoảng 2 tuổi.',
         'Nghiêm túc lắng nghe và ôm ấp khi bé sợ hãi — tuyệt đối không trêu chọc; khi bé cắn hay giật đồ, an ủi bạn kia trước và nói ngắn gọn ranh giới an toàn.',
       ],
     },
@@ -223,9 +223,9 @@ export const AGE_STAGES: AgeStage[] = [
         'Chưa thể làm việc nhà hoàn hảo ngay ngắn như người lớn — cần được khích lệ thay vì chê bai hay sửa lại.',
       ],
       parentTips: [
-        'Giải thích ngắn gọn điều gì đúng/sai, vì sao và cùng con nghĩ cách làm tốt hơn cho lần sau thay vì chỉ la mắng.',
+        'Nói rõ điều bạn mong đợi — trẻ 3–6 tuổi sẽ không biết bạn mong đợi điều gì trừ khi bạn nói rõ cho trẻ biết (Trang 12 sách Hành vi); giải thích ngắn gọn đúng/sai và cùng con nghĩ cách làm tốt hơn.',
         'Áp dụng hệ quả hợp lý, công bằng, an toàn và liên quan trực tiếp đến hành vi (từ 3 tuổi trở lên).',
-        'Hãy để trẻ giúp việc nhà an toàn, khen cụ thể phần con làm đúng và tuyệt đối đừng vội "sửa chữa" lại sản phẩm con vừa tự hào hoàn thành.',
+        'Hãy để trẻ giúp việc nhà an toàn, khen phần con làm đúng và không sửa lại thành quả; nếu trẻ muốn giúp việc KHÔNG an toàn (như cầm dao sắc), bình tĩnh giải thích trẻ chưa đủ lớn và tìm ngay việc an toàn thay thế (Trang 45 sách Trí tuệ).',
       ],
     },
     healthAndSafety: [
@@ -271,9 +271,9 @@ export const AGE_STAGES: AgeStage[] = [
         'Vẫn cần cha mẹ quan sát, lắng nghe và đồng hành sát sao trước các áp lực bạn bè hay nguy cơ bị bắt nạt.',
       ],
       parentTips: [
-        'Thường xuyên ghi nhận phẩm chất tốt và nỗ lực cụ thể của con; kể cho con nghe chính bố mẹ cũng có lúc mắc lỗi và học cách sửa sai.',
-        'Thay vì áp đặt, hãy thảo luận và đặt câu hỏi gợi mở sự đồng cảm ("Con nghĩ bạn ấy sẽ cảm thấy thế nào khi con làm vậy?").',
-        'Luôn lắng nghe chuyện trường lớp trong bữa cơm, để ý sớm các dấu hiệu bị bắt nạt và tuyệt đối không dùng đòn roi hay bạo lực lời nói.',
+        'Thường xuyên ghi nhận phẩm chất tốt và nỗ lực cụ thể, khuyến khích con tự chuẩn bị đồ dùng học tập và nói về những việc con làm được/chưa làm được (Trang 51 sách Trí tuệ; Trang 14 sách Hành vi).',
+        'Thay vì áp đặt, hãy cho con tham gia thảo luận quy định gia đình và đặt câu hỏi gợi mở sự đồng cảm ("Con nghĩ bạn ấy sẽ cảm thấy thế nào khi con làm vậy?").',
+        'Luôn lắng nghe chuyện trường lớp trong bữa cơm, để ý sớm dấu hiệu bắt nạt, giữ quỹ thời gian chơi tự do và TUYỆT ĐỐI tránh đòn roi cũng như lạm dụng lời nói (Trang 15 sách Hành vi).',
       ],
     },
     healthAndSafety: [

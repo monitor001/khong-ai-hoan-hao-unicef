@@ -104,7 +104,7 @@ export const HEALTH_CONDITIONS: HealthCondition[] = [
     homeCare: [
       'Kiểm tra lại các nhu cầu cơ bản: đói, tã ướt, nóng/lạnh, quần áo chật hay môi trường quá ồn/sáng.',
       'Thử các cách xoa dịu nhẹ nhàng: ôm da kề da, bế đi lại chậm rãi, đung đưa dịu nhẹ, hát ru, xoa bụng nhẹ theo chiều kim đồng hồ hoặc cho bé bú.',
-      'Nhờ chồng/vợ, ông bà hoặc người thân thay phiên bế bé để bạn được nghỉ ngơi ngắn.',
+      'Nhờ chồng/vợ, ông bà hoặc người thân thay phiên bế bé và tranh thủ nghỉ ngơi ngay khi bé ngưng khóc để tránh kiệt sức (Trang 27).',
       'Nếu bạn quá kiệt sức hoặc cảm thấy cơn giận dâng lên: đặt bé nằm ngửa an toàn trong cũi trống thoáng rồi bước ra ngoài phòng vài phút để hít thở bình tĩnh lại.'
     ],
     avoidList: [
@@ -150,7 +150,7 @@ export const HEALTH_CONDITIONS: HealthCondition[] = [
     id: 'fever',
     name: 'Sốt ở trẻ nhỏ',
     shortDesc:
-      'Trẻ được xác định là sốt khi nhiệt độ cơ thể từ 38°C trở lên. Sốt là phản ứng bảo vệ của cơ thể, nhưng cần chăm sóc hạ nhiệt an toàn và theo dõi sát các dấu hiệu nguy hiểm.',
+      'Trẻ được xác định là sốt khi nhiệt độ cơ thể từ 38°C trở lên. Sốt thường là phản ứng chống nhiễm trùng, đôi khi cũng do sau tiêm chủng hoặc mặc quá nhiều quần áo ấm (Trang 30).',
     signs: [
       'Nhiệt kế đo được từ 38°C trở lên (nên đo bằng nhiệt kế thay vì chỉ ước lượng bằng tay).',
       'Da trẻ nóng ấm, má đỏ, có thể mệt mỏi, quấy khóc, khó chịu hoặc ngủ nhiều hơn bình thường.',
@@ -212,7 +212,7 @@ export const HEALTH_CONDITIONS: HealthCondition[] = [
       '6 DẤU HIỆU SỐC PHẢN VỆ (CẤP CỨU NGAY LẬP TỨC): (1) Khó thở / vấn đề đường thở; (2) Sưng môi, miệng, lưỡi, mắt hoặc mặt; (3) Tim đập nhanh, thở nhanh và nông bất thường; (4) Chóng mặt hoặc ngất xỉu; (5) Da lạnh và ướt; (6) Trẻ nói miệng thấy tê, ngứa.'
     ],
     homeCare: [
-      'Ghi chép lại những thực phẩm, thuốc hoặc yếu tố môi trường nghi ngờ gây dị ứng (thường gặp: đậu phộng/lạc, trứng, sữa, hải sản, bụi nhà, phấn hoa, lông thú cưng, thuốc...).',
+      'Ghi chép lại những thực phẩm, thuốc hoặc yếu tố môi trường nghi ngờ gây dị ứng (Trang 34 — thường gặp: đậu phộng/lạc, đậu nành, hạt vừng, trứng, sữa, hải sản, bụi nhà, phấn hoa, lông thú cưng/chim/cá, khói thuốc lá, xà phòng, kem dưỡng da, kháng sinh...).',
       'Đưa trẻ đi khám bác sĩ để xác định chính xác tác nhân dị ứng và nhận kế hoạch xử trí dự phòng.',
       'Tránh tuyệt đối tác nhân đã được xác định; đọc kỹ nhãn thực phẩm và thông báo rõ tiền sử dị ứng của trẻ cho ông bà, nhà trường và người trông trẻ.',
       'Nếu xuất hiện bất kỳ dấu hiệu nào của sốc phản vệ: NGƯNG ngay nguồn tiếp xúc và đưa trẻ đi cấp cứu NGAY LẬP TỨC.'
@@ -273,6 +273,153 @@ export const CHILD_PROTECTION_GUIDE: {
     'Khen ngợi con đã rất dũng cảm và làm rất đúng khi kể lại với bố mẹ.',
     'Khẳng định rõ ràng và nhắc đi nhắc lại: "Đây KHÔNG PHẢI lỗi của con. Bố mẹ hoàn toàn tin con và không hề giận con."',
     'Chấp nhận mọi cảm xúc của con (sợ hãi, xấu hổ, tức giận, buồn bã) và hứa chắc chắn rằng bố mẹ sẽ làm mọi cách để bảo vệ con an toàn.',
-    'Báo cáo NGAY LẬP TỨC tới Tổng đài Quốc gia Bảo vệ Trẻ em 111 (miễn phí 24/7), công an địa phương, UBND xã/phường hoặc cán bộ bảo vệ trẻ em để được can thiệp và hỗ trợ pháp lý – tâm lý kịp thời.'
+    'Báo cáo NGAY LẬP TỨC tới Tổng đài Quốc gia Bảo vệ Trẻ em 111 (miễn phí 24/7), công an địa phương, UBND xã/phường hoặc cán bộ bảo vệ trẻ em, đồng thời cân nhắc kết nối nhân viên tư vấn tâm lý giúp trẻ hồi phục.'
   ]
+};
+
+export const EARLY_ILLNESS_GUIDE: {
+  sourceRef: string;
+  tenSigns: string[];
+  fiveCareSteps: string[];
+  drinkDistinction: string;
+} = {
+  sourceRef: 'Sách Sức khỏe — Mục "Nhận biết trẻ bị ốm" & "Chăm sóc trẻ ốm" (Trang 22–23)',
+  tenSigns: [
+    'Cáu kỉnh, quấy khóc bất thường hoặc buồn bã, thờ ơ với hoạt động thường ngày.',
+    'Mệt mỏi, uể oải hoặc ngủ nhiều hơn hẳn bình thường.',
+    'Kêu rên rỉ, khó chịu hoặc bám chặt cha mẹ không rời.',
+    'Đỏ mặt, da khô nóng hoặc đổ nhiều mồ hôi.',
+    'Da nhợt nhạt hoặc thân nhiệt LẠNH hơn bình thường (cần lưu ý không bỏ sót).',
+    'Biếng ăn đột ngột, bỏ bú hoặc từ chối uống nước.',
+    'Chướng bụng, đầy hơi, đau bụng hoặc nôn trớ.',
+    'Đi ngoài phân lỏng nhiều lần (tiêu chảy) hoặc phân có màu lạ.',
+    'Sổ mũi, ho, thở nhanh hoặc có tiếng thở bất thường.',
+    'Nổi mẩn đỏ, phát ban trên da hoặc hay kéo tai, kêu đau họng.'
+  ],
+  fiveCareSteps: [
+    'Giữ bình tĩnh, ôm ấp vỗ về và ở bên trẻ nhiều hơn để trẻ cảm thấy an toàn.',
+    'Tạo không gian yên tĩnh, thoáng mát để trẻ nghỉ ngơi nhiều hơn.',
+    'Khuyến khích trẻ uống thêm nước và tiếp tục bú mẹ thường xuyên.',
+    'Đo nhiệt độ bằng nhiệt kế, ghi chép lại các triệu chứng và thời điểm xuất hiện.',
+    'Theo dõi sát dấu hiệu cảnh báo để liên hệ bác sĩ/trạm y tế ngay khi cần.'
+  ],
+  drinkDistinction:
+    'Phân biệt đồ uống quan trọng (Trang 23 vs Trang 29): Khi trẻ ốm thông thường hoặc sốt, có thể khuyến khích uống nước lọc, nước canh, nước trái cây hoặc sinh tố. Nhưng khi trẻ bị TIÊU CHẢY, TUYỆT ĐỐI KHÔNG cho uống nước hoa quả hay bất kỳ đồ ăn, thức uống ngọt nào cho đến khi ngừng tiêu chảy — chỉ bù nước bằng sữa mẹ, nước sạch hoặc Oresol đúng chuẩn.'
+};
+
+export const ABUSE_SIGNS_BY_TYPE: {
+  id: string;
+  typeLabel: string;
+  pageRef: string;
+  legalOrCoreNote?: string;
+  signs: string[];
+}[] = [
+  {
+    id: 'physical',
+    typeLabel: '1. Xâm hại thể chất',
+    pageRef: 'Trang 46',
+    signs: [
+      'Có vết bầm tím, vết cắt, vết bỏng, vết cắn hoặc gãy xương không giải thích được hoặc lời giải thích mâu thuẫn.',
+      'Hay giật mình co rúm khi người lớn giơ tay, sợ hãi một người hoặc một nơi chốn cụ thể.',
+      'Thường xuyên lo lắng, sợ hãi điều xấu sắp xảy ra với mình.'
+    ]
+  },
+  {
+    id: 'emotional',
+    typeLabel: '2. Xâm hại tinh thần',
+    pageRef: 'Trang 47',
+    signs: [
+      'Hành vi rơi vào hai thái cực bất thường: quá nhút nhát, khép kín, sợ sai hoặc đột ngột hung hăng, tăng động quá mức.',
+      'Tự hạ thấp bản thân, luôn tin rằng mình "vô dụng" hoặc "đáng bị phạt".',
+      'Hành vi "hành hạ" đồ chơi — ví dụ đánh búp bê, gấu bông và quát mắng lại lời người lớn như "Mày là đồ tồi!".'
+    ]
+  },
+  {
+    id: 'sexual',
+    typeLabel: '3. Xâm hại tình dục',
+    pageRef: 'Trang 48–49, 51',
+    legalOrCoreNote:
+      'Cơ sở pháp lý & nguyên tắc cốt lõi: Trẻ em CHƯA có khả năng đồng ý cho phép người khác thực hiện hành vi tình dục với mình. Xâm hại tình dục có thể xảy ra với CẢ trẻ em trai và trẻ em gái.',
+    signs: [
+      'Đột ngột gặp ác mộng, sợ bóng tối hoặc sợ ngủ một mình.',
+      'Thay đổi hành vi đột ngột theo hai thái cực (thu mình sợ hãi hoặc nổi nóng bất thường).',
+      'Sưng, bầm tím, đau rát, chảy máu hoặc có dịch tiết bất thường ở vùng kín.',
+      'Gặp khó khăn khi ngồi, đi lại hoặc đột ngột tiểu dầm/són phân trở lại dù đã lớn.',
+      'Có ngôn từ, kiến thức hoặc hành vi mang tính dục tính vượt quá độ tuổi.',
+      'Sợ hãi rõ rệt khi phải ở riêng với một người lớn hoặc thanh thiếu niên nào đó.',
+      'Nhận quà, tiền, bánh kẹo bất thường kèm lời dặn "giữ bí mật, không kể với bố mẹ".',
+      'Đột ngột ngại thay đồ, sợ tắm hoặc không muốn người thân chạm vào cơ thể.',
+      'Kể lại trực tiếp hoặc gián tiếp qua tranh vẽ, trò chơi về những động chạm gây khó chịu.'
+    ]
+  },
+  {
+    id: 'neglect',
+    typeLabel: '4. Bỏ mặc / Sao nhãng',
+    pageRef: 'Trang 50',
+    signs: [
+      'Trẻ chậm lớn, suy dinh dưỡng, không được đưa đi khám chữa bệnh khi ốm đau.',
+      'Thường xuyên trong tình trạng đói khát, mệt mỏi, quần áo bẩn thỉu hoặc không phù hợp thời tiết.',
+      'Thờ ơ với xung quanh, thường xuyên bị bỏ ở nhà một mình không có người trông nom an toàn.'
+    ]
+  }
+];
+
+export const DOMESTIC_VIOLENCE_AND_REPORTING: {
+  pageRef: string;
+  violenceForms: string[];
+  victimSupportSteps: string[];
+  mandatoryReporters: string;
+  sixReportingChannels: string[];
+  recoveryNote: string;
+} = {
+  pageRef: 'Sách Sức khỏe — Trang 44–45, 51–52',
+  violenceForms: [
+    'Bạo lực thể chất (đánh đập, xô đẩy, ném đồ, gây thương tích).',
+    'Bạo lực tình dục (ép buộc quan hệ trái ý muốn).',
+    'Bạo lực tinh thần (ghen tuông kiểm soát, thờ ơ lạnh nhạt, sỉ nhục, kiểm soát tài chính, đe dọa bỏ rơi hoặc đe dọa đánh trẻ).'
+  ],
+  victimSupportSteps: [
+    'Không che giấu và ghi nhớ thông điệp cốt lõi: "Không ai đáng bị xâm hại. Không ai có quyền xâm hại người khác."',
+    'Chủ động tìm sự giúp đỡ dù bạn quyết định rời bỏ hay muốn ở lại tìm cách giúp người bạn đời thay đổi hành vi.',
+    'Nếu người đầu tiên bạn tâm sự chưa hiểu rằng bạo lực là sai và không phải lỗi của bạn, hãy kiên trì tiếp tục tìm người thực sự lắng nghe và hiểu bạn.',
+    'Lưu sẵn và liên hệ các kênh hỗ trợ an toàn: Công an địa phương, Nhà tạm lánh cho phụ nữ (Ngôi nhà Bình yên), Hội Phụ nữ và đường dây tư vấn miễn phí.'
+  ],
+  mandatoryReporters:
+    'Bất kỳ ai biết hoặc nghi ngờ trẻ bị xâm hại, bạo hành hay bỏ mặc — đặc biệt là giáo viên, người chăm sóc trẻ, nhân viên y tế, nhà tâm lý và nhân viên xã hội — đều có NGHĨA VỤ báo cáo ngay lập tức.',
+  sixReportingChannels: [
+    'Tổng đài Quốc gia Bảo vệ Trẻ em 111 (miễn phí 24/7)',
+    'Công an khu vực nơi trẻ sinh sống',
+    'Công an các cấp gần nhất',
+    'Cán bộ bảo vệ trẻ em xã / phường',
+    'Ủy ban Nhân dân (UBND) xã / phường',
+    'Cơ quan Lao động – Thương binh và Xã hội (LĐ-TB&XH)'
+  ],
+  recoveryNote:
+    'Song song với bảo vệ pháp lý, gia đình nên cân nhắc kết nối nhân viên tư vấn tâm lý chuyên môn để đồng hành giúp trẻ vượt qua sang chấn và hồi phục an toàn (Trang 51).'
+};
+
+export const FIRST_AID_KIT_GUIDE: {
+  pageRef: string;
+  items: string[];
+  emergencyNumbers: { number: string; label: string }[];
+  storageReminder: string;
+} = {
+  pageRef: 'Sách Sức khỏe — Mục "Giữ an toàn cho trẻ" (Trang 37)',
+  items: [
+    'Nhiệt kế đo thân nhiệt điện tử (đo chính xác khi trẻ nghi sốt).',
+    'Nước muối sinh lý (0,9%), dung dịch sát khuẩn nhẹ cho trẻ em.',
+    'Bông y tế, gạc vô trùng, băng cá nhân nhiều kích cỡ và băng dính y tế.',
+    'Kéo đầu tròn nhỏ (dùng riêng cắt băng gạc) và nhíp sạch.',
+    'Gói Oresol bù nước điện giải (còn hạn sử dụng, kèm hướng dẫn pha chuẩn).',
+    'Thuốc hạ sốt phù hợp độ tuổi/cân nặng của trẻ (theo tư vấn bác sĩ/dược sĩ).',
+    'Sổ tiêm chủng, sổ khám bệnh và tờ ghi nhớ tiền sử dị ứng của trẻ.'
+  ],
+  emergencyNumbers: [
+    { number: '115', label: 'Cấp cứu Y tế khẩn cấp' },
+    { number: '111', label: 'Tổng đài Quốc gia Bảo vệ Trẻ em (24/7)' },
+    { number: '114', label: 'Cứu hỏa & Cứu nạn cứu hộ' },
+    { number: '113', label: 'Công an phản ứng nhanh' }
+  ],
+  storageReminder:
+    'Đặt Túi Sơ cứu ở vị trí người lớn dễ lấy ngay khi cần nhưng KHÓA KÍN / XA TẦM VỚI của trẻ nhỏ; dán danh sách số điện thoại khẩn cấp kèm số trạm y tế gần nhà ở nơi dễ nhìn.'
 };

@@ -19,6 +19,7 @@ import {
   CO_LEARNING_LESSONS,
   HERO_ILLUSTRATION,
 } from '../data/coLearningLessons';
+import { SCENARIOS } from '../data/scenarios';
 import type { BookId, UserProgressState } from '../types';
 
 interface CoLearningHomePageProps {
@@ -339,9 +340,11 @@ export function CoLearningHomePage({
           >
             <MessageCircleHeart className="mt-0.5 h-5 w-5 shrink-0 text-[#C2410C]" />
             <div>
-              <p className="text-sm font-extrabold text-slate-900">10 Tình huống thực tế</p>
+              <p className="text-sm font-extrabold text-slate-900">
+                {SCENARIOS.length} Tình huống thực tế
+              </p>
               <p className="mt-0.5 text-xs text-slate-600">
-                Thực hành xử lý ăn vạ, cắn bạn, sốt, xem điện thoại
+                Thực hành xử lý ăn vạ, cắn bạn, sốt, tiêu chảy, phản vệ, bảo vệ trẻ 111
               </p>
             </div>
           </button>

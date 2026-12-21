@@ -53,6 +53,8 @@ export interface Lesson {
   };
   suggestedPlay?: LessonActivity;
   medicalNotice?: string;
+  pdfPageRefs?: string;
+  discussionQuestions?: string[];
 }
 
 // === 3. BẢN ĐỒ PHÁT TRIỂN 0–8 TUỔI ===
@@ -191,6 +193,25 @@ export interface KidQuizItem {
   options: KidQuizOption[];
 }
 
+export interface AgeAdaptation {
+  ageGroup: string;
+  guidance: string;
+}
+
+export interface CoLearningLessonPlan {
+  pdfPageRefs: string;
+  durationMinutes: string;
+  kidObjectives: string[];
+  parentObjectives: string[];
+  warmupQuestion: string;
+  storyReadPrompts: string[];
+  ageAdaptations: AgeAdaptation[];
+  homeExtension: string;
+  facilitatorTip: string;
+  relatedParentLessonIds: string[];
+  relatedScenarioIds: string[];
+}
+
 export interface CoLearningLesson {
   id: string;
   lessonNumber: number; // 1..12
@@ -212,6 +233,7 @@ export interface CoLearningLesson {
     steps: string[];
     includeBubbleBreathing?: boolean;
   };
+  lessonPlan?: CoLearningLessonPlan;
   parentCorner: {
     unicefSource: string;
     keyInsight: string;
@@ -219,6 +241,7 @@ export interface CoLearningLesson {
     doList: string[];
     dontList: string[];
     samplePhrase: string;
+    additionalSamplePhrases?: string[];
     medicalNotice?: string;
   };
 }

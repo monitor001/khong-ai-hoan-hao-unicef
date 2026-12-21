@@ -1,6 +1,7 @@
 import type { Lesson } from '../types';
+import { PARENT_LESSON_ENRICHMENTS } from './lessonPlansEnrichment';
 
-export const LESSONS: Lesson[] = [
+const BASE_LESSONS: Lesson[] = [
   // =========================================================================
   // TRỤ CỘT 1: TRÍ TUỆ (6 BÀI HỌC)
   // =========================================================================
@@ -434,7 +435,7 @@ export const LESSONS: Lesson[] = [
       title: 'Thổi bong bóng luyện hít thở sâu (Blowing Bubbles)',
       ageRange: 'Từ khoảng 2 tuổi trở lên & Cha mẹ',
       steps: [
-        'Công thức pha tại nhà: cho khoảng 1 cm nước sạch vào cốc nhỏ, thêm 3–4 giọt nước rửa bát và khuấy thật nhẹ tay (tránh tạo quá nhiều bọt).',
+        'Công thức pha chuẩn sách gốc (Trang 26): cho khoảng 1 cm nước sạch vào bát hoặc nồi nhỏ, thêm 3–4 muỗng nước rửa bát (giảm lượng tương ứng nếu dùng cốc nhỏ) và khuấy thật nhẹ tay để tránh tạo quá nhiều bọt.',
         'Dùng một chiếc phễu nhỏ, nắp nhựa khoét lỗ tròn hoặc vòng nhựa để nhúng vào nước xà phòng.',
         'Hướng dẫn con hít vào một hơi thật sâu qua mũi, sau đó thở ra thật chậm và đều qua miệng để thổi ra quả bong bóng to mà không bị vỡ (nếu thổi vội và mạnh, bong bóng sẽ vỡ ngay).',
         'Khi không có sẵn nước xà phòng trong lúc căng thẳng, cả hai hãy giơ ngón tay làm vòng tròn tưởng tượng và thổi 3 "quả bong bóng khổng lồ" thật chậm để bình tĩnh lại.',
@@ -762,3 +763,14 @@ export const LESSONS: Lesson[] = [
       'KHẨN CẤP BẢO VỆ TRẺ EM: Khi nghi ngờ hoặc phát hiện trẻ bị bạo lực gia đình, xâm hại thể chất, tinh thần, tình dục hoặc bị bỏ mặc, hãy GỌI NGAY Tổng đài Quốc gia Bảo vệ Trẻ em 111 (miễn phí, hoạt động 24/7), liên hệ Công an, UBND xã/phường hoặc cán bộ bảo vệ trẻ em tại địa phương. Đưa trẻ đi thăm khám y tế ngay nếu có thương tích.',
   },
 ];
+
+export const LESSONS: Lesson[] = BASE_LESSONS.map((lesson) => {
+  const enrichment = PARENT_LESSON_ENRICHMENTS[lesson.id];
+  if (!enrichment) return lesson;
+  return {
+    ...lesson,
+    pdfPageRefs: enrichment.pdfPageRefs,
+    corePoints: [...lesson.corePoints, ...enrichment.additionalCorePoints],
+    discussionQuestions: enrichment.discussionQuestions,
+  };
+});

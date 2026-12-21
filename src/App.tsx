@@ -48,6 +48,7 @@ export default function App() {
       case 'lesson':
         return (
           <CoLearningLessonPage
+            key={route.param1 ?? ''}
             lessonId={route.param1 ?? ''}
             earnedStars={state.earnedLessonStars[route.param1 ?? ''] ?? 0}
             isCompleted={state.completedLessonIds.includes(route.param1 ?? '')}

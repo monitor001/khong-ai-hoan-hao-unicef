@@ -1,10 +1,12 @@
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Clock,
   Gamepad2,
   Lightbulb,
+  MessageCircle,
   Quote,
   Sparkles,
   Stethoscope,
@@ -85,6 +87,12 @@ export function LessonDetailPage({
           <span className="rounded-full bg-[#FAF8F4] px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-[#E6E0D4]">
             Bài {lesson.order} / {bookLessons.length}
           </span>
+          {lesson.pdfPageRefs && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF5FC] px-3 py-1 text-xs font-bold text-[#0077C8]">
+              <BookOpen className="h-3.5 w-3.5" />
+              Sách gốc: {lesson.pdfPageRefs}
+            </span>
+          )}
           {isCompleted && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#15803D]">
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -216,6 +224,29 @@ export function LessonDetailPage({
           <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]" />
           <p>{lesson.medicalNotice}</p>
         </div>
+      )}
+
+      {/* Facilitator / Parent Reflection Discussion Questions */}
+      {lesson.discussionQuestions && lesson.discussionQuestions.length > 0 && (
+        <section className="rounded-3xl border border-[#BAE0FA] bg-[#EBF5FC]/45 p-6">
+          <h2 className="flex items-center gap-2 text-base font-extrabold text-[#0077C8] sm:text-lg">
+            <MessageCircle className="h-5 w-5" />
+            Câu hỏi tự suy ngẫm &amp; Thảo luận nhóm phụ huynh
+          </h2>
+          <ol className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-800 sm:text-base">
+            {lesson.discussionQuestions.map((q, i) => (
+              <li
+                key={i}
+                className="flex items-start gap-2.5 rounded-2xl bg-white p-3.5 ring-1 ring-[#BAE0FA]/70"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0077C8] text-xs font-extrabold text-white">
+                  {i + 1}
+                </span>
+                <span>{q}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
 
       {/* Completion Toggle & Prev/Next */}

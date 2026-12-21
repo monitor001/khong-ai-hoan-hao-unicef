@@ -4,13 +4,20 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  ClipboardList,
   Clock,
   Gamepad2,
+  GraduationCap,
   Heart,
+  Home,
   Lightbulb,
+  MessageCircle,
   Package,
+  Printer,
   Sparkles,
   Stethoscope,
+  Target,
+  Users,
   XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -20,6 +27,8 @@ import { BreathingTimer } from '../components/toolkit/BreathingTimer';
 import { BookBadge } from '../components/ui/BookBadge';
 import { CO_LEARNING_LESSONS } from '../data/coLearningLessons';
 import { CALM_QUOTES } from '../data/habitsAndQuotes';
+import { LESSONS } from '../data/lessons';
+import { SCENARIOS } from '../data/scenarios';
 
 interface CoLearningLessonPageProps {
   lessonId: string;
@@ -38,6 +47,9 @@ export function CoLearningLessonPage({
   onToggleComplete,
   onNavigate,
 }: CoLearningLessonPageProps) {
+  const [lessonPlanOpen, setLessonPlanOpen] = useState(false);
+  const [storyPromptsOpen, setStoryPromptsOpen] = useState(false);
+  const [selectedAgeIdx, setSelectedAgeIdx] = useState(1);
   const [parentCornerOpen, setParentCornerOpen] = useState(false);
 
   const index = CO_LEARNING_LESSONS.findIndex((l) => l.id === lessonId);
@@ -67,6 +79,16 @@ export function CoLearningLessonPage({
       ? CO_LEARNING_LESSONS[index + 1]
       : undefined;
 
+  const plan = lesson.lessonPlan;
+  const relatedParentLessons = (plan?.relatedParentLessonIds ?? [])
+    .map((id) => LESSONS.find((l) => l.id === id))
+    .filter((l): l is NonNullable<typeof l> => Boolean(l));
+  const relatedScenarios = (plan?.relatedScenarioIds ?? [])
+    .map((id) => SCENARIOS.find((s) => s.id === id))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const activeAdaptation =
+    plan?.ageAdaptations[selectedAgeIdx] ?? plan?.ageAdaptations[0];
+
   return (
     <article className="mx-auto max-w-4xl space-y-7">
       {/* Top Bar */}
@@ -88,8 +110,156 @@ export function CoLearningLessonPage({
           <span className="rounded-full border border-[#E6E0D4] bg-white px-3 py-1 text-xs font-bold text-slate-600">
             {lesson.ageRange}
           </span>
+          {plan && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#BAE0FA] bg-[#EBF5FC] px-3 py-1 text-xs font-bold text-[#0077C8]">
+              <Clock className="h-3.5 w-3.5" />
+              {plan.durationMinutes}
+            </span>
+          )}
         </div>
       </div>
+
+      {/* LESSON PLAN ACCORDION FOR PARENTS & EDUCATORS */}
+      {plan && (
+        <section className="overflow-hidden rounded-3xl border border-[#D8E7F5] bg-white shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-7">
+            <button
+              type="button"
+              onClick={() => setLessonPlanOpen((prev) => !prev)}
+              className="flex flex-1 items-start gap-3 text-left"
+              aria-expanded={lessonPlanOpen}
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4338CA]">
+                <ClipboardList className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-xs font-extrabold tracking-wider text-[#4338CA] uppercase">
+                  Giáo án chuẩn sư phạm • Dành cho Bố Mẹ &amp; Giáo viên
+                </p>
+                <h2 className="mt-0.5 text-sm font-extrabold text-slate-900 sm:text-base">
+                  Mục tiêu bài học, gợi ý tập huấn &amp; thử thách tại nhà
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Đối chiếu sách gốc UNICEF: {plan.pdfPageRefs}
+                </p>
+              </div>
+            </button>
+
+            <div className="flex items-center gap-2">
+              {lessonPlanOpen && (
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#E6E0D4] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#FAF8F4] print:hidden"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  In giáo án
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setLessonPlanOpen((prev) => !prev)}
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#EEF2FF] px-3 py-1.5 text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF]"
+              >
+                {lessonPlanOpen ? 'Thu gọn' : 'Xem giáo án'}
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    lessonPlanOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {lessonPlanOpen && (
+            <div className="space-y-5 border-t border-[#E8E3DA] bg-[#FCFDFE] p-5 sm:p-7">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-2xl border border-[#BAE0FA] bg-[#EBF5FC]/55 p-4">
+                  <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-[#0077C8]">
+                    <Target className="h-4 w-4" />
+                    Mục tiêu dành cho Bé
+                  </h3>
+                  <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-800">
+                    {plan.kidObjectives.map((obj, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0077C8]" />
+                        <span>{obj}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/55 p-4">
+                  <h3 className="flex items-center gap-1.5 text-sm font-extrabold text-[#4338CA]">
+                    <GraduationCap className="h-4 w-4" />
+                    Mục tiêu cho Bố Mẹ / Người hướng dẫn
+                  </h3>
+                  <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-800">
+                    {plan.parentObjectives.map((obj, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4338CA]" />
+                        <span>{obj}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4]/80 p-4">
+                  <h3 className="flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#15803D] uppercase">
+                    <Home className="h-4 w-4" />
+                    Hoạt động nối dài tại nhà (7 ngày)
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-800">
+                    {plan.homeExtension}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-[#FDE68A] bg-[#FFFBEB]/85 p-4">
+                  <h3 className="flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#B45309] uppercase">
+                    <Users className="h-4 w-4" />
+                    Gợi ý cho Giáo viên / Tập huấn viên
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-800">
+                    {plan.facilitatorTip}
+                  </p>
+                </div>
+              </div>
+
+              {(relatedParentLessons.length > 0 || relatedScenarios.length > 0) && (
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#E8E3DA] pt-4">
+                  <span className="text-xs font-extrabold text-slate-500 uppercase">
+                    Học liệu liên kết:
+                  </span>
+                  {relatedParentLessons.map((pl) => (
+                    <button
+                      key={pl.id}
+                      type="button"
+                      onClick={() => onNavigate(`#/books/${pl.bookId}/${pl.id}`)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#BAE0FA] bg-white px-3 py-1 text-xs font-bold text-[#0077C8] hover:bg-[#EBF5FC]"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      Đọc sâu: {pl.title}
+                    </button>
+                  ))}
+                  {relatedScenarios.map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => onNavigate('#/scenarios')}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#FED7AA] bg-white px-3 py-1 text-xs font-bold text-[#C2410C] hover:bg-[#FFF7ED]"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Tình huống: {sc.title}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* STAGE 1: CRISP ILLUSTRATION + STORYBOOK + READ ALOUD */}
       <section className="overflow-hidden rounded-3xl border border-[#E8E3DA] bg-white shadow-sm">
@@ -129,7 +299,19 @@ export function CoLearningLessonPage({
             </div>
           </div>
 
-          <div className="mt-6 rounded-3xl border border-[#E6E0D4] bg-[#FAF8F4] p-5 sm:p-6">
+          {plan?.warmupQuestion && (
+            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB]/80 px-4 py-3 text-sm text-slate-800">
+              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
+              <p>
+                <strong className="font-extrabold text-[#B45309]">
+                  Câu hỏi khởi động trước khi kể chuyện:
+                </strong>{' '}
+                “{plan.warmupQuestion}”
+              </p>
+            </div>
+          )}
+
+          <div className="mt-5 rounded-3xl border border-[#E6E0D4] bg-[#FAF8F4] p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#0077C8]">
               <Heart className="h-5 w-5 fill-rose-400 text-rose-500" />
               {lesson.storyTitle}
@@ -140,6 +322,39 @@ export function CoLearningLessonPage({
               ))}
             </div>
           </div>
+
+          {plan && plan.storyReadPrompts.length > 0 && (
+            <div className="mt-4 overflow-hidden rounded-2xl border border-[#E6E0D4] bg-white">
+              <button
+                type="button"
+                onClick={() => setStoryPromptsOpen((prev) => !prev)}
+                className="flex min-h-[48px] w-full items-center justify-between gap-2 px-4 py-3 text-left text-xs font-extrabold text-[#0077C8] hover:bg-[#FAF8F4] sm:text-sm"
+                aria-expanded={storyPromptsOpen}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  Gợi ý {plan.storyReadPrompts.length} điểm dừng tương tác khi bố mẹ đọc cùng con
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform ${
+                    storyPromptsOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {storyPromptsOpen && (
+                <ol className="space-y-2 border-t border-[#E8E3DA] bg-[#FDFCFA] px-4 py-3.5 text-sm leading-relaxed text-slate-700">
+                  {plan.storyReadPrompts.map((prompt, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF5FC] text-xs font-extrabold text-[#0077C8]">
+                        {idx + 1}
+                      </span>
+                      <span>{prompt}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -192,6 +407,37 @@ export function CoLearningLessonPage({
             </li>
           ))}
         </ol>
+
+        {/* Age-Specific Adaptations from UNICEF Original Book */}
+        {plan && plan.ageAdaptations.length > 0 && activeAdaptation && (
+          <div className="mt-5 rounded-2xl border border-[#C7D2FE] bg-white p-4 sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs font-extrabold tracking-wide text-[#4338CA] uppercase">
+                Điều chỉnh trò chơi theo đúng độ tuổi của con (Sách gốc UNICEF)
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {plan.ageAdaptations.map((ad, idx) => (
+                  <button
+                    key={ad.ageGroup}
+                    type="button"
+                    onClick={() => setSelectedAgeIdx(idx)}
+                    className={`min-h-[34px] rounded-xl px-3 py-1 text-xs font-extrabold transition-colors ${
+                      selectedAgeIdx === idx
+                        ? 'bg-[#4338CA] text-white shadow-2xs'
+                        : 'border border-[#E0E7FF] bg-[#EEF2FF]/70 text-[#4338CA] hover:bg-[#E0E7FF]'
+                    }`}
+                  >
+                    {ad.ageGroup}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-800 sm:text-[15px]">
+              <strong className="text-[#3730A3]">{activeAdaptation.ageGroup}:</strong>{' '}
+              {activeAdaptation.guidance}
+            </p>
+          </div>
+        )}
 
         {/* Inline Interactive Bubble Breathing for Lesson 6 */}
         {lesson.realLifePlay.includeBubbleBreathing && (
@@ -295,6 +541,19 @@ export function CoLearningLessonPage({
               <p className="mt-1.5 text-sm font-semibold italic text-slate-900 sm:text-base">
                 “{lesson.parentCorner.samplePhrase}”
               </p>
+              {lesson.parentCorner.additionalSamplePhrases &&
+                lesson.parentCorner.additionalSamplePhrases.length > 0 && (
+                  <ul className="mt-3 space-y-2 border-t border-[#FDE68A]/80 pt-3">
+                    {lesson.parentCorner.additionalSamplePhrases.map((phrase, idx) => (
+                      <li
+                        key={idx}
+                        className="text-sm font-medium italic text-slate-800"
+                      >
+                        “{phrase}”
+                      </li>
+                    ))}
+                  </ul>
+                )}
             </div>
 
             {lesson.parentCorner.medicalNotice && (

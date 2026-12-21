@@ -170,6 +170,13 @@ export const SAFETY_CHECKLIST: SafetyCheckItem[] = [
     text: 'Lau khô ngay nước đổ trên sàn gạch, lót thảm chống trơn trong nhà tắm và cất gọn đồ chơi vương vãi trên lối đi để tránh vấp ngã.',
     ageNote: 'Mọi lứa tuổi (0–8 tuổi)'
   },
+  {
+    id: 'sf-falls-5',
+    categoryId: 'falls',
+    categoryLabel: 'Phòng té ngã',
+    text: 'Với em bé dưới 1 tuổi, luôn ở bên cạnh giám sát trực tiếp — trừ khi bé đang ở trong không gian an toàn như cũi trẻ em có thanh chắn chắc chắn (Trang 37 sách Sức khỏe).',
+    ageNote: 'Dưới 1 tuổi'
+  },
 
   // 5. Điện, Thuốc & Hóa chất (electric-chemicals)
   {
@@ -236,5 +243,26 @@ export const SAFETY_CHECKLIST: SafetyCheckItem[] = [
     categoryLabel: 'An toàn Ngoài trời & Giao thông',
     text: 'Ở khu vực nông thôn/vườn rẫy: giữ trẻ tránh xa máy móc nông nghiệp (máy cày, máy gặt — đặc biệt mùa thu hoạch), kho phân bón/thuốc trừ sâu và gia súc lớn.',
     ageNote: 'Mọi lứa tuổi (0–8 tuổi)'
+  },
+  {
+    id: 'sf-outdoors-6',
+    categoryId: 'outdoors',
+    categoryLabel: 'An toàn Ngoài trời & Giao thông',
+    text: 'Luôn giám sát và dạy trẻ cách sử dụng an toàn các thiết bị tại khu vui chơi (xích đu, cầu trượt, khung leo trèo — Trang 39 sách Sức khỏe).',
+    ageNote: '2–8 tuổi'
+  },
+  {
+    id: 'sf-outdoors-7',
+    categoryId: 'outdoors',
+    categoryLabel: 'An toàn Ngoài trời & Giao thông',
+    text: 'Tuyệt đối không cho trẻ ngồi hoặc trèo lên máy kéo, máy móc lớn; không vận hành công cụ/máy móc quanh trẻ và luôn kiểm tra không có trẻ trước khi bật máy (Trang 40–41 sách Sức khỏe).',
+    ageNote: 'Khu vực nông thôn / vườn rẫy'
+  },
+  {
+    id: 'sf-outdoors-8',
+    categoryId: 'outdoors',
+    categoryLabel: 'An toàn Ngoài trời & Giao thông',
+    text: 'Bố trí một khu vực vui chơi có hàng rào an toàn tách biệt với vườn rẫy, cánh đồng, ao hồ, nguồn nước, máy móc và gia súc lớn (Trang 40 sách Sức khỏe).',
+    ageNote: 'Khu vực nông thôn / vườn rẫy'
   }
 ];
