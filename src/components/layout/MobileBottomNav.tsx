@@ -13,8 +13,8 @@ interface MobileBottomNavProps {
 }
 
 const MOBILE_TABS: { id: RouteSection; label: string; path: string; Icon: typeof Home }[] = [
-  { id: 'home', label: 'Trang chủ', path: '#/', Icon: Home },
-  { id: 'books', label: '3 Sách', path: '#/books', Icon: BookOpen },
+  { id: 'home', label: '12 Bài Học', path: '#/', Icon: Home },
+  { id: 'books', label: 'Góc Bố Mẹ', path: '#/books', Icon: BookOpen },
   { id: 'ages', label: '0–8 Tuổi', path: '#/ages', Icon: Baby },
   { id: 'scenarios', label: 'Tình huống', path: '#/scenarios', Icon: MessageCircleHeart },
   { id: 'toolkit', label: 'Cẩm nang', path: '#/toolkit/health', Icon: ShieldPlus },
@@ -28,7 +28,8 @@ export function MobileBottomNav({ activeSection, onNavigate }: MobileBottomNavPr
     >
       <div className="mx-auto grid max-w-lg grid-cols-5">
         {MOBILE_TABS.map(({ id, label, path, Icon }) => {
-          const isActive = activeSection === id;
+          const isActive =
+            activeSection === id || (id === 'home' && activeSection === 'lesson');
           return (
             <button
               key={id}

@@ -5,6 +5,7 @@ export type AgeStageId = '0-1' | '1-2' | '2-3' | '3-6' | '6-8';
 
 export type RouteSection =
   | 'home'
+  | 'lesson'
   | 'books'
   | 'ages'
   | 'scenarios'
@@ -161,6 +162,7 @@ export interface JournalEntry {
 export interface UserProgressState {
   version: number;
   completedLessonIds: string[];
+  earnedLessonStars: Record<string, number>;
   scenarioResults: Record<
     string,
     {
@@ -172,4 +174,51 @@ export interface UserProgressState {
   checkedSafetyIds: string[];
   dailyHabitsByDate: Record<string, string[]>;
   journalEntries: JournalEntry[];
+}
+
+// === 7. BÀI HỌC MINH HỌA CÙNG CON (12 BÀI CO-LEARNING) ===
+export interface KidQuizOption {
+  id: string;
+  emoji: string;
+  label: string;
+  isRecommended: boolean;
+  kidFeedback: string;
+}
+
+export interface KidQuizItem {
+  id: string;
+  question: string;
+  options: KidQuizOption[];
+}
+
+export interface CoLearningLesson {
+  id: string;
+  lessonNumber: number; // 1..12
+  bookId: BookId;
+  title: string;
+  kidSubtitle: string;
+  ageRange: string;
+  illustrationPath: string; // e.g. "./illustrations/lesson-01-u-oa.webp"
+  illustrationAlt: string;
+  stickerEmoji: string;
+  stickerName: string;
+  storyTitle: string;
+  storyParagraphs: string[];
+  kidQuizzes: KidQuizItem[];
+  realLifePlay: {
+    title: string;
+    duration: string;
+    materials: string;
+    steps: string[];
+    includeBubbleBreathing?: boolean;
+  };
+  parentCorner: {
+    unicefSource: string;
+    keyInsight: string;
+    corePoints: string[];
+    doList: string[];
+    dontList: string[];
+    samplePhrase: string;
+    medicalNotice?: string;
+  };
 }

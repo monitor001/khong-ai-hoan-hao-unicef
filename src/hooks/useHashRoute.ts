@@ -10,6 +10,7 @@ export interface ParsedRoute {
 
 const VALID_SECTIONS: RouteSection[] = [
   'home',
+  'lesson',
   'books',
   'ages',
   'scenarios',

@@ -6,6 +6,7 @@ const STORAGE_KEY = 'khong_ai_hoan_hao_unicef_v1';
 const DEFAULT_STATE: UserProgressState = {
   version: 1,
   completedLessonIds: [],
+  earnedLessonStars: {},
   scenarioResults: {},
   checkedSafetyIds: [],
   dailyHabitsByDate: {},
@@ -22,6 +23,10 @@ function loadState(): UserProgressState {
       completedLessonIds: Array.isArray(parsed.completedLessonIds)
         ? parsed.completedLessonIds
         : [],
+      earnedLessonStars:
+        parsed.earnedLessonStars && typeof parsed.earnedLessonStars === 'object'
+          ? parsed.earnedLessonStars
+          : {},
       scenarioResults:
         parsed.scenarioResults && typeof parsed.scenarioResults === 'object'
           ? parsed.scenarioResults
@@ -69,6 +74,25 @@ export function useParentProgress() {
         completedLessonIds: exists
           ? prev.completedLessonIds.filter((id) => id !== lessonId)
           : [...prev.completedLessonIds, lessonId],
+      };
+    });
+  }, []);
+
+  const earnLessonStars = useCallback((lessonId: string, stars: number) => {
+    setState((prev) => {
+      const current = prev.earnedLessonStars[lessonId] ?? 0;
+      const nextStars = Math.max(current, stars);
+      const completed =
+        nextStars >= 2 && !prev.completedLessonIds.includes(lessonId)
+          ? [...prev.completedLessonIds, lessonId]
+          : prev.completedLessonIds;
+      return {
+        ...prev,
+        earnedLessonStars: {
+          ...prev.earnedLessonStars,
+          [lessonId]: nextStars,
+        },
+        completedLessonIds: completed,
       };
     });
   }, []);
@@ -158,6 +182,7 @@ export function useParentProgress() {
   return {
     state,
     toggleLessonComplete,
+    earnLessonStars,
     recordScenarioResult,
     toggleSafetyCheck,
     resetSafetyChecks,

@@ -5,7 +5,8 @@ import { useHashRoute } from './hooks/useHashRoute';
 import { useParentProgress } from './hooks/useParentProgress';
 import { AgeExplorerPage } from './pages/AgeExplorerPage';
 import { BooksLibraryPage } from './pages/BooksLibraryPage';
-import { HomePage } from './pages/HomePage';
+import { CoLearningHomePage } from './pages/CoLearningHomePage';
+import { CoLearningLessonPage } from './pages/CoLearningLessonPage';
 import { LessonDetailPage } from './pages/LessonDetailPage';
 import { ScenariosPage } from './pages/ScenariosPage';
 import { ToolkitPage } from './pages/ToolkitPage';
@@ -24,6 +25,7 @@ export default function App() {
   const {
     state,
     toggleLessonComplete,
+    earnLessonStars,
     recordScenarioResult,
     toggleSafetyCheck,
     resetSafetyChecks,
@@ -36,7 +38,19 @@ export default function App() {
   const renderPage = () => {
     switch (route.section) {
       case 'home':
-        return <HomePage progress={state} onNavigate={navigate} />;
+        return <CoLearningHomePage progress={state} onNavigate={navigate} />;
+
+      case 'lesson':
+        return (
+          <CoLearningLessonPage
+            lessonId={route.param1 ?? ''}
+            earnedStars={state.earnedLessonStars[route.param1 ?? ''] ?? 0}
+            isCompleted={state.completedLessonIds.includes(route.param1 ?? '')}
+            onEarnStars={earnLessonStars}
+            onToggleComplete={toggleLessonComplete}
+            onNavigate={navigate}
+          />
+        );
 
       case 'books':
         if (route.param2) {
@@ -92,7 +106,7 @@ export default function App() {
         );
 
       default:
-        return <HomePage progress={state} onNavigate={navigate} />;
+        return <CoLearningHomePage progress={state} onNavigate={navigate} />;
     }
   };
 
