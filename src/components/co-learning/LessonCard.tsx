@@ -35,22 +35,23 @@ export function LessonCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {/* Lesson Number Pill */}
-        <span className="absolute top-3 left-3 rounded-full bg-slate-900/85 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-xs">
-          Bài {lesson.lessonNumber}
-        </span>
+        {/* Top Overlay Pills (flex layout prevents overlap on narrow cards) */}
+        <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
+          <span className="shrink-0 rounded-full bg-slate-900/85 px-2.5 py-1 text-xs font-extrabold text-white backdrop-blur-xs">
+            Bài {lesson.lessonNumber}
+          </span>
 
-        {/* Completed / Stars Badge */}
-        {isCompleted ? (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#15803D] px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            {lesson.stickerEmoji} Đã học
-          </span>
-        ) : (
-          <span className="absolute top-3 right-3 rounded-full bg-white/92 px-2.5 py-1 text-xs font-bold text-slate-700 backdrop-blur-xs">
-            {lesson.ageRange}
-          </span>
-        )}
+          {isCompleted ? (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#15803D] px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              {lesson.stickerEmoji} Đã học
+            </span>
+          ) : (
+            <span className="max-w-[62%] truncate rounded-full bg-white/92 px-2.5 py-1 text-xs font-bold text-slate-700 backdrop-blur-xs">
+              {lesson.ageRange.split('(')[0].trim()}
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Body */}

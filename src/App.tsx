@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Footer } from './components/layout/Footer';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Navbar } from './components/layout/Navbar';
@@ -22,6 +23,10 @@ function resolveToolkitTab(param?: string): ToolkitTabId {
 
 export default function App() {
   const { route, navigate } = useHashRoute();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route.raw]);
   const {
     state,
     toggleLessonComplete,
