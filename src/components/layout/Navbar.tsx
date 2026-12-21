@@ -32,7 +32,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         <button
           type="button"
           onClick={() => onNavigate('#/')}
-          className="group flex items-center gap-2.5 text-left focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
           aria-label="Về trang chủ Không Ai Hoàn Hảo"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0077C8] to-[#0F766E] text-white shadow-sm transition-transform group-hover:scale-105">
@@ -57,7 +57,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 key={id}
                 type="button"
                 onClick={() => onNavigate(path)}
-                className={`flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-colors xl:px-3 xl:text-sm ${
                   isActive
                     ? 'bg-[#EBF5FC] text-[#0077C8]'
                     : 'text-slate-600 hover:bg-[#F3EFE6] hover:text-slate-900'
@@ -90,7 +90,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => onNavigate('#/toolkit/calm')}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#0F766E] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0D665F] active:scale-95 sm:text-sm"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F766E] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0D665F] active:scale-95 sm:text-sm"
           >
             <Wind className="h-4 w-4" />
             <span>Bình tĩnh 60s</span>
