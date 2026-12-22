@@ -293,6 +293,7 @@ export function CoLearningLessonPage({
 
             <div className="shrink-0">
               <StoryAudioButton
+                lessonId={lesson.id}
                 title={lesson.storyTitle}
                 paragraphs={lesson.storyParagraphs}
               />

@@ -1,33 +1,37 @@
 import { Volume2, VolumeX } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface StoryAudioButtonProps {
   title: string;
   paragraphs: string[];
+  /** Mã bài học: nếu có file public/audio/story/<id>.mp3 (VieNeu-TTS) thì ưu tiên phát file. */
+  lessonId?: string;
 }
 
-export function StoryAudioButton({ title, paragraphs }: StoryAudioButtonProps) {
+export function StoryAudioButton({ title, paragraphs, lessonId }: StoryAudioButtonProps) {
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const supported =
     typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+  const stopAll = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (supported) window.speechSynthesis.cancel();
+  };
+
   useEffect(() => {
-    return () => {
-      if (supported) {
-        window.speechSynthesis.cancel();
-      }
-    };
+    return () => stopAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [supported, title]);
 
-  if (!supported) return null;
-
-  const handleToggle = () => {
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
+  const speakWithBrowser = () => {
+    if (!supported) {
       setIsSpeaking(false);
       return;
     }
-
     window.speechSynthesis.cancel();
     const fullText = `${title}. ${paragraphs.join(' ')}`;
     const utterance = new SpeechSynthesisUtterance(fullText);
@@ -43,9 +47,38 @@ export function StoryAudioButton({ title, paragraphs }: StoryAudioButtonProps) {
 
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
-
-    setIsSpeaking(true);
     window.speechSynthesis.speak(utterance);
+  };
+
+  const handleToggle = () => {
+    if (isSpeaking) {
+      stopAll();
+      setIsSpeaking(false);
+      return;
+    }
+
+    stopAll();
+    setIsSpeaking(true);
+
+    if (lessonId) {
+      const audio = new Audio(`${import.meta.env.BASE_URL}audio/story/${lessonId}.mp3`);
+      audioRef.current = audio;
+      audio.onended = () => {
+        audioRef.current = null;
+        setIsSpeaking(false);
+      };
+      audio.onerror = () => {
+        audioRef.current = null;
+        speakWithBrowser();
+      };
+      audio.play().catch(() => {
+        audioRef.current = null;
+        speakWithBrowser();
+      });
+      return;
+    }
+
+    speakWithBrowser();
   };
 
   return (
