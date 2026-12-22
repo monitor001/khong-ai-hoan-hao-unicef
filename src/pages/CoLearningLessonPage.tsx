@@ -33,8 +33,14 @@ import { SCENARIOS } from '../data/scenarios';
 interface CoLearningLessonPageProps {
   lessonId: string;
   earnedStars: number;
+  savedQuizAnswers?: Record<string, string>;
   isCompleted: boolean;
-  onEarnStars: (lessonId: string, stars: number) => void;
+  onEarnStars: (
+    lessonId: string,
+    stars: number,
+    totalQuizzes: number,
+    answers: Record<string, string>
+  ) => void;
   onToggleComplete: (lessonId: string) => void;
   onNavigate: (path: string) => void;
 }
@@ -42,6 +48,7 @@ interface CoLearningLessonPageProps {
 export function CoLearningLessonPage({
   lessonId,
   earnedStars,
+  savedQuizAnswers,
   isCompleted,
   onEarnStars,
   onToggleComplete,
@@ -150,7 +157,7 @@ export function CoLearningLessonPage({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#E6E0D4] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#FAF8F4] print:hidden"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6E0D4] bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-[#FAF8F4] print:hidden"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   In giáo án
@@ -159,7 +166,7 @@ export function CoLearningLessonPage({
               <button
                 type="button"
                 onClick={() => setLessonPlanOpen((prev) => !prev)}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#EEF2FF] px-3 py-1.5 text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF]"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#EEF2FF] px-3 py-1.5 text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF]"
               >
                 {lessonPlanOpen ? 'Thu gọn' : 'Xem giáo án'}
                 <ChevronDown
@@ -366,7 +373,10 @@ export function CoLearningLessonPage({
         stickerEmoji={lesson.stickerEmoji}
         stickerName={lesson.stickerName}
         earnedStars={earnedStars}
-        onEarnStars={(stars) => onEarnStars(lesson.id, stars)}
+        initialAnswers={savedQuizAnswers}
+        onEarnStars={(stars, totalQuizzes, answers) =>
+          onEarnStars(lesson.id, stars, totalQuizzes, answers)
+        }
       />
 
       {/* STAGE 3: 5-MINUTE REAL-LIFE PLAY FROM UNICEF BOOK */}
@@ -422,7 +432,7 @@ export function CoLearningLessonPage({
                     key={ad.ageGroup}
                     type="button"
                     onClick={() => setSelectedAgeIdx(idx)}
-                    className={`min-h-[34px] rounded-xl px-3 py-1 text-xs font-extrabold transition-colors ${
+                    className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors ${
                       selectedAgeIdx === idx
                         ? 'bg-[#4338CA] text-white shadow-2xs'
                         : 'border border-[#E0E7FF] bg-[#EEF2FF]/70 text-[#4338CA] hover:bg-[#E0E7FF]'
@@ -589,7 +599,7 @@ export function CoLearningLessonPage({
             <button
               type="button"
               onClick={() => onNavigate(`#/lesson/${prevLesson.id}`)}
-              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-[#E6E0D4] bg-[#FAF8F4] px-4 py-2.5 text-left text-sm font-bold text-slate-700 hover:bg-[#F3EFE6]"
+              className="flex min-h-[48px] w-full min-w-0 items-center gap-2 rounded-xl border border-[#E6E0D4] bg-[#FAF8F4] px-4 py-2.5 text-left text-sm font-bold text-slate-700 hover:bg-[#F3EFE6]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span className="truncate">
@@ -604,7 +614,7 @@ export function CoLearningLessonPage({
             <button
               type="button"
               onClick={() => onNavigate(`#/lesson/${nextLesson.id}`)}
-              className="flex min-h-[48px] items-center justify-end gap-2 rounded-xl border border-[#BAE0FA] bg-[#EBF5FC] px-4 py-2.5 text-right text-sm font-bold text-[#0077C8] hover:bg-[#D7ECFA]"
+              className="flex min-h-[48px] w-full min-w-0 items-center justify-end gap-2 rounded-xl border border-[#BAE0FA] bg-[#EBF5FC] px-4 py-2.5 text-right text-sm font-bold text-[#0077C8] hover:bg-[#D7ECFA]"
             >
               <span className="truncate">
                 Bài {nextLesson.lessonNumber}: {nextLesson.title}
@@ -615,9 +625,9 @@ export function CoLearningLessonPage({
             <button
               type="button"
               onClick={() => onNavigate('#/')}
-              className="flex min-h-[48px] items-center justify-end gap-2 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] px-4 py-2.5 text-right text-sm font-bold text-[#15803D] hover:bg-[#DCFCE7]"
+              className="flex min-h-[48px] w-full min-w-0 items-center justify-end gap-2 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] px-4 py-2.5 text-right text-sm font-bold text-[#15803D] hover:bg-[#DCFCE7]"
             >
-              <span>Xem Bảng Sao hoàn thành 12 Bài!</span>
+              <span className="truncate">Xem Bảng Sao hoàn thành 12 Bài!</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
           )}

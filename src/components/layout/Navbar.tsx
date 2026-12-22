@@ -27,22 +27,22 @@ const NAV_ITEMS: { id: RouteSection; label: string; path: string; Icon: typeof H
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E0D4] bg-[#FAF8F4]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <button
           type="button"
           onClick={() => onNavigate('#/')}
-          className="group flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
+          className="group flex min-w-0 items-center gap-2 text-left focus:outline-none sm:gap-2.5 lg:shrink-0"
           aria-label="Về trang chủ Không Ai Hoàn Hảo"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0077C8] to-[#0F766E] text-white shadow-sm transition-transform group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0077C8] to-[#0F766E] text-white shadow-sm transition-transform group-hover:scale-105 sm:h-10 sm:w-10">
             <BookHeart className="h-5 w-5" />
           </span>
-          <div className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
               Không Ai Hoàn Hảo
             </span>
-            <span className="block text-[11px] font-medium text-slate-500">
+            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
               Học liệu làm cha mẹ • 0–8 tuổi
             </span>
           </div>
@@ -73,11 +73,11 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         </nav>
 
         {/* Quick actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onNavigate('#/tracker')}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors lg:hidden ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3 lg:hidden ${
               activeSection === 'tracker'
                 ? 'border-[#BAE0FA] bg-[#EBF5FC] text-[#0077C8]'
                 : 'border-[#E6E0D4] bg-white text-slate-700 hover:bg-[#F3EFE6]'
@@ -91,7 +91,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => onNavigate('#/toolkit/calm')}
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F766E] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0D665F] active:scale-95 sm:text-sm"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F766E] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0D665F] active:scale-95 sm:px-3.5 sm:text-sm"
           >
             <Wind className="h-4 w-4" />
             <span>Bình tĩnh 60s</span>

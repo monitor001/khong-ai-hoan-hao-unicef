@@ -51,6 +51,7 @@ export default function App() {
             key={route.param1 ?? ''}
             lessonId={route.param1 ?? ''}
             earnedStars={state.earnedLessonStars[route.param1 ?? ''] ?? 0}
+            savedQuizAnswers={state.quizAnswersByLesson?.[route.param1 ?? '']}
             isCompleted={state.completedLessonIds.includes(route.param1 ?? '')}
             onEarnStars={earnLessonStars}
             onToggleComplete={toggleLessonComplete}

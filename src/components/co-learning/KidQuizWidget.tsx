@@ -7,7 +7,8 @@ interface KidQuizWidgetProps {
   stickerEmoji: string;
   stickerName: string;
   earnedStars: number;
-  onEarnStars: (stars: number) => void;
+  initialAnswers?: Record<string, string>;
+  onEarnStars: (stars: number, totalQuizzes: number, answers: Record<string, string>) => void;
 }
 
 export function KidQuizWidget({
@@ -15,9 +16,12 @@ export function KidQuizWidget({
   stickerEmoji,
   stickerName,
   earnedStars,
+  initialAnswers,
   onEarnStars,
 }: KidQuizWidgetProps) {
-  const [selectedByQuiz, setSelectedByQuiz] = useState<Record<string, string>>({});
+  const [selectedByQuiz, setSelectedByQuiz] = useState<Record<string, string>>(
+    () => initialAnswers ?? {}
+  );
 
   const handlePick = (quizId: string, optionId: string) => {
     const next = { ...selectedByQuiz, [quizId]: optionId };
@@ -30,9 +34,7 @@ export function KidQuizWidget({
       const opt = q.options.find((o) => o.id === pickedId);
       if (opt?.isRecommended) stars += 1;
     }
-    if (stars > 0) {
-      onEarnStars(stars);
-    }
+    onEarnStars(stars, quizzes.length, next);
   };
 
   const allCompleted = earnedStars >= quizzes.length;

@@ -12,7 +12,7 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SCENARIOS } from '../data/scenarios';
 import type { OptionQuality, Scenario, UserProgressState } from '../types';
 import { BookBadge } from '../components/ui/BookBadge';
@@ -64,7 +64,16 @@ export function ScenariosPage({
   const [category, setCategory] = useState<'all' | Scenario['category']>('all');
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewOptionId, setPreviewOptionId] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const copyTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current !== null) {
+        window.clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const visibleScenarios =
     category === 'all'
@@ -90,23 +99,59 @@ export function ScenariosPage({
 
   const handleSelectOption = (optionId: string, quality: OptionQuality) => {
     setPreviewOptionId(optionId);
-    setCopied(false);
+    setCopyStatus('idle');
     onRecordResult(scenario.id, optionId, quality);
   };
 
   const handleSwitchScenario = (nextIdx: number) => {
     setActiveIndex(nextIdx);
     setPreviewOptionId(null);
-    setCopied(false);
+    setCopyStatus('idle');
+  };
+
+  const scheduleCopyReset = (delayMs: number) => {
+    if (copyTimeoutRef.current !== null) {
+      window.clearTimeout(copyTimeoutRef.current);
+    }
+    copyTimeoutRef.current = window.setTimeout(() => {
+      setCopyStatus('idle');
+      copyTimeoutRef.current = null;
+    }, delayMs);
   };
 
   const handleCopyPhrase = async (text: string) => {
+    let success = false;
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        success = true;
+      }
     } catch {
-      // ignore clipboard restrictions
+      success = false;
+    }
+
+    if (!success) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        success = false;
+      }
+    }
+
+    if (success) {
+      setCopyStatus('copied');
+      scheduleCopyReset(2000);
+    } else {
+      setCopyStatus('manual');
+      scheduleCopyReset(3500);
     }
   };
 
@@ -330,12 +375,17 @@ export function ScenariosPage({
                 <button
                   type="button"
                   onClick={() => handleCopyPhrase(selectedOption.samplePhrase)}
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[#F0FDFA] px-2.5 py-1 text-xs font-bold text-[#0F766E] hover:bg-[#CCFBF1]"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[#F0FDFA] px-3 py-1.5 text-xs font-bold text-[#0F766E] hover:bg-[#CCFBF1]"
                 >
-                  {copied ? (
+                  {copyStatus === 'copied' ? (
                     <>
                       <Check className="h-3.5 w-3.5" />
                       Đã chép
+                    </>
+                  ) : copyStatus === 'manual' ? (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Chạm giữ để chép
                     </>
                   ) : (
                     <>

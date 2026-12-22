@@ -269,7 +269,7 @@ export function LessonDetailPage({
             <button
               type="button"
               onClick={() => onNavigate(`#/books/${prevLesson.bookId}/${prevLesson.id}`)}
-              className="flex min-h-[48px] items-center gap-2 rounded-xl border border-[#E6E0D4] bg-[#FAF8F4] px-4 py-2.5 text-left text-sm font-bold text-slate-700 hover:bg-[#F3EFE6]"
+              className="flex min-h-[48px] w-full min-w-0 items-center gap-2 rounded-xl border border-[#E6E0D4] bg-[#FAF8F4] px-4 py-2.5 text-left text-sm font-bold text-slate-700 hover:bg-[#F3EFE6]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span className="truncate">Bài trước: {prevLesson.title}</span>
@@ -282,7 +282,7 @@ export function LessonDetailPage({
             <button
               type="button"
               onClick={() => onNavigate(`#/books/${nextLesson.bookId}/${nextLesson.id}`)}
-              className="flex min-h-[48px] items-center justify-end gap-2 rounded-xl border border-[#BAE0FA] bg-[#EBF5FC] px-4 py-2.5 text-right text-sm font-bold text-[#0077C8] hover:bg-[#D7ECFA]"
+              className="flex min-h-[48px] w-full min-w-0 items-center justify-end gap-2 rounded-xl border border-[#BAE0FA] bg-[#EBF5FC] px-4 py-2.5 text-right text-sm font-bold text-[#0077C8] hover:bg-[#D7ECFA]"
             >
               <span className="truncate">Bài tiếp: {nextLesson.title}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -291,9 +291,9 @@ export function LessonDetailPage({
             <button
               type="button"
               onClick={() => onNavigate('#/scenarios')}
-              className="flex min-h-[48px] items-center justify-end gap-2 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-4 py-2.5 text-right text-sm font-bold text-[#C2410C] hover:bg-[#FFEDD5]"
+              className="flex min-h-[48px] w-full min-w-0 items-center justify-end gap-2 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-4 py-2.5 text-right text-sm font-bold text-[#C2410C] hover:bg-[#FFEDD5]"
             >
-              <span>Thực hành tình huống ngay</span>
+              <span className="truncate">Thực hành tình huống ngay</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
           )}

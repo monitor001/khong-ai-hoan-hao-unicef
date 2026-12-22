@@ -165,6 +165,7 @@ export interface UserProgressState {
   version: number;
   completedLessonIds: string[];
   earnedLessonStars: Record<string, number>;
+  quizAnswersByLesson?: Record<string, Record<string, string>>;
   scenarioResults: Record<
     string,
     {

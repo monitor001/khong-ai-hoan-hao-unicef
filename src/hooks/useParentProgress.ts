@@ -7,6 +7,7 @@ const DEFAULT_STATE: UserProgressState = {
   version: 1,
   completedLessonIds: [],
   earnedLessonStars: {},
+  quizAnswersByLesson: {},
   scenarioResults: {},
   checkedSafetyIds: [],
   dailyHabitsByDate: {},
@@ -26,6 +27,10 @@ function loadState(): UserProgressState {
       earnedLessonStars:
         parsed.earnedLessonStars && typeof parsed.earnedLessonStars === 'object'
           ? parsed.earnedLessonStars
+          : {},
+      quizAnswersByLesson:
+        parsed.quizAnswersByLesson && typeof parsed.quizAnswersByLesson === 'object'
+          ? parsed.quizAnswersByLesson
           : {},
       scenarioResults:
         parsed.scenarioResults && typeof parsed.scenarioResults === 'object'
@@ -78,24 +83,39 @@ export function useParentProgress() {
     });
   }, []);
 
-  const earnLessonStars = useCallback((lessonId: string, stars: number) => {
-    setState((prev) => {
-      const current = prev.earnedLessonStars[lessonId] ?? 0;
-      const nextStars = Math.max(current, stars);
-      const completed =
-        nextStars >= 2 && !prev.completedLessonIds.includes(lessonId)
-          ? [...prev.completedLessonIds, lessonId]
-          : prev.completedLessonIds;
-      return {
-        ...prev,
-        earnedLessonStars: {
-          ...prev.earnedLessonStars,
-          [lessonId]: nextStars,
-        },
-        completedLessonIds: completed,
-      };
-    });
-  }, []);
+  const earnLessonStars = useCallback(
+    (
+      lessonId: string,
+      stars: number,
+      totalQuizzes = 3,
+      quizAnswers?: Record<string, string>
+    ) => {
+      setState((prev) => {
+        const current = prev.earnedLessonStars[lessonId] ?? 0;
+        const nextStars = Math.max(current, stars);
+        const isAllCompleted = totalQuizzes > 0 && nextStars >= totalQuizzes;
+        const completed =
+          isAllCompleted && !prev.completedLessonIds.includes(lessonId)
+            ? [...prev.completedLessonIds, lessonId]
+            : prev.completedLessonIds;
+        return {
+          ...prev,
+          earnedLessonStars: {
+            ...prev.earnedLessonStars,
+            [lessonId]: nextStars,
+          },
+          quizAnswersByLesson: quizAnswers
+            ? {
+                ...(prev.quizAnswersByLesson ?? {}),
+                [lessonId]: quizAnswers,
+              }
+            : prev.quizAnswersByLesson,
+          completedLessonIds: completed,
+        };
+      });
+    },
+    []
+  );
 
   const recordScenarioResult = useCallback(
     (scenarioId: string, selectedOptionId: string, quality: OptionQuality) => {

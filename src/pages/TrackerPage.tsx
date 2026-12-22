@@ -167,7 +167,7 @@ export function TrackerPage({
                 key={m.id}
                 type="button"
                 onClick={() => setMood(m.id)}
-                className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
+                className={`min-h-[44px] rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
                   mood === m.id
                     ? 'border-[#0077C8] bg-[#EBF5FC] text-[#0077C8] ring-2 ring-[#0077C8]/20'
                     : 'border-[#E6E0D4] bg-[#FAF8F4] text-slate-600 hover:bg-[#F3EFE6]'
@@ -231,7 +231,7 @@ export function TrackerPage({
                   <button
                     type="button"
                     onClick={() => onDeleteJournal(entry.id)}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600"
                     aria-label="Xóa dòng nhật ký"
                   >
                     <Trash2 className="h-4 w-4" />
