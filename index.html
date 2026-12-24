@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="vi">
   <head>
+  <script id="sieu-app-audio-rate-sync">(function(){var K='sieu-app-audio-rate',S='sieu-app-hoc-tap-settings-v1';function getRate(){try{var r=Number(localStorage.getItem(K));if(r>=0.5&&r<=1.8)return r;var o=JSON.parse(localStorage.getItem(S)||'null');var r2=Number(o&&o.audioRate);if(r2>=0.5&&r2<=1.8)return r2;}catch(e){}return 1;}var cur=getRate();window.__sieuAppAudioRate=cur;function skipUrl(u){return /instruments\/|\/beat\/|\/sfx\/|lullaby|music-box/i.test(String(u||''));}var OP=window.HTMLMediaElement&&HTMLMediaElement.prototype.play;if(OP){HTMLMediaElement.prototype.play=function(){try{var src=this.currentSrc||this.src||'';if(!skipUrl(src)){var r=getRate();if('preservesPitch'in this)this.preservesPitch=true;this.defaultPlaybackRate=r;this.playbackRate=r;}}catch(e){}return OP.apply(this,arguments);};}if(window.SpeechSynthesis&&SpeechSynthesis.prototype.speak){var OS=SpeechSynthesis.prototype.speak;SpeechSynthesis.prototype.speak=function(u){try{if(u&&typeof u==='object'){u.rate=getRate();}}catch(e){}return OS.apply(this,arguments);};}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='sieu-app-audio-rate'){var r=Number(ev.data.rate);if(r>=0.5&&r<=1.8){cur=r;window.__sieuAppAudioRate=r;try{localStorage.setItem(K,String(r));}catch(e){}}}});window.addEventListener('storage',function(ev){if(!ev||ev.key===K||ev.key===S){cur=getRate();window.__sieuAppAudioRate=cur;}});})();</script>
+    <script id="sieu-app-embedded-flag">(function(){try{if(window.self!==window.top){document.documentElement.classList.add('is-embedded');}}catch(e){document.documentElement.classList.add('is-embedded');}})();</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,14 +11,8 @@
       name="description"
       content="Cổng học liệu giáo dục tương tác cộng đồng chuyển thể từ tinh thần bộ sách Không Ai Hoàn Hảo (UNICEF Việt Nam & Bộ LĐ-TB&XH) giúp cha mẹ đồng hành cùng con 0–8 tuổi về Trí tuệ, Hành vi và Sức khỏe."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./assets/index-NRh9fcHp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BFBt2h-j.css">
+    <script type="module" crossorigin src="./assets/index-haZLLqXE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBCfC_cu.css?v=20261224">
   </head>
   <body class="bg-[#FAF8F4] text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-950">
     <div id="root"></div>
